@@ -29,12 +29,22 @@ public class ExerciseCompletionController : MonoBehaviour
     private float sessionDuration;
     private float sessionStartTime;
 
-    private void Start()
+private void Start()
+{
+    if (!referencesAreValid)
     {
-        completionPanel.SetActive(false);
+        Debug.LogError(
+            "ExerciseCompletionController não pode ser inicializado. Verifica as referências no Inspector.",
+            this
+        );
 
-        backToSelectionButton.onClick.AddListener(ReturnToSelection);
+        enabled = false;
+        return;
     }
+
+    InitializeUI();
+}
+
 
     private void OnEnable()
     {
