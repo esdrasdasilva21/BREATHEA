@@ -2,6 +2,10 @@
 using UnityEngine;
 using UnityEngine.UI;
 
+[SerializeField] private ExerciseManager exerciseManager;
+[SerializeField] private SessionHistoryManager historyManager;
+[SerializeField] private UITransitionController transitionController;
+
 public class ExerciseCompletionController : MonoBehaviour
 {
     [Header("References")]
