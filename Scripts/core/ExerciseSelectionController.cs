@@ -100,4 +100,92 @@ public class ExerciseCompletionController : MonoBehaviour
             selectionPanel.GetComponent<CanvasGroup>()
         );
     }
+
+private bool ValidateReferences()
+{
+    bool isValid = true;
+
+    if (exerciseManager == null)
+    {
+        Debug.LogError(
+            "ExerciseManager não está atribuído!",
+            this
+        );
+
+        isValid = false;
+    }
+
+    if (transitionController == null)
+    {
+        Debug.LogError(
+            "UITransitionController não está atribuído!",
+            this
+        );
+
+        isValid = false;
+    }
+
+    if (completionCanvasGroup == null)
+    {
+        Debug.LogError(
+            "CompletionCanvasGroup não está atribuído!",
+            this
+        );
+
+        isValid = false;
+    }
+
+    if (completionPanel == null)
+    {
+        Debug.LogError(
+            "CompletionPanel não está atribuído!",
+            this
+        );
+
+        isValid = false;
+    }
+
+    if (selectionPanel == null)
+    {
+        Debug.LogError(
+            "SelectionPanel não está atribuído!",
+            this
+        );
+
+        isValid = false;
+    }
+
+    if (backToSelectionButton == null)
+    {
+        Debug.LogError(
+            "BackToSelectionButton não está atribuído!",
+            this
+        );
+
+        isValid = false;
+    }
+
+    if (exerciseNameText == null)
+    {
+        Debug.LogError(
+            "ExerciseNameText não está atribuído!",
+            this
+        );
+
+        isValid = false;
+    }
+
+    if (sessionStatsText == null)
+    {
+        Debug.LogError(
+            "SessionStatsText não está atribuído!",
+            this
+        );
+
+        isValid = false;
+    }
+
+    return isValid;
+}
+
 }
