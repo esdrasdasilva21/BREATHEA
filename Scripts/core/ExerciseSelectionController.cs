@@ -198,4 +198,18 @@ private bool ValidateReferences()
     return isValid;
 }
 
+private void InitializeUI()
+{
+    completionPanel.SetActive(false);
+
+    backToSelectionButton.onClick.RemoveListener(
+        ReturnToSelection
+    );
+
+    backToSelectionButton.onClick.AddListener(
+        ReturnToSelection
+    );
+}
+
+
 }
