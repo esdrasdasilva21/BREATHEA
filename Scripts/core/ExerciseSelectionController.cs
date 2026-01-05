@@ -46,15 +46,13 @@ private void Start()
 }
 
 
-    private void OnEnable()
-    {
-        if (exerciseManager == null)
-            return;
+  private void OnEnable()
+{
+    if (!referencesAreValid)
+        return;
 
-        exerciseManager.OnExerciseStarted += StartSession;
-        exerciseManager.OnCycleCompleted += RegisterCycle;
-        exerciseManager.OnExerciseFinished += ShowCompletionPanel;
-    }
+    SubscribeToEvents();
+}
 
     private void OnDisable()
     {
