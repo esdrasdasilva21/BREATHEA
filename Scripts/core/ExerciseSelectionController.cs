@@ -54,15 +54,10 @@ private void Start()
     SubscribeToEvents();
 }
 
-    private void OnDisable()
-    {
-        if (exerciseManager == null)
-            return;
-
-        exerciseManager.OnExerciseStarted -= StartSession;
-        exerciseManager.OnCycleCompleted -= RegisterCycle;
-        exerciseManager.OnExerciseFinished -= ShowCompletionPanel;
-    }
+   private void OnDisable()
+{
+    UnsubscribeFromEvents();
+}
 
     private void StartSession()
     {
