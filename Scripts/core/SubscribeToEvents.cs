@@ -1,4 +1,4 @@
-private void SubscribeToEvents()
+public void SubscribeToEvents()
 {
     if (exerciseManager == null)
     {
@@ -9,3 +9,16 @@ private void SubscribeToEvents()
 
         return;
     }
+        exerciseManager.OnExerciseStarted -= StartSession;
+    exerciseManager.OnCycleCompleted -= RegisterCycle;
+    exerciseManager.OnExerciseFinished -= ShowCompletionPanel;
+
+    exerciseManager.OnExerciseStarted += StartSession;
+    exerciseManager.OnCycleCompleted += RegisterCycle;
+    exerciseManager.OnExerciseFinished += ShowCompletionPanel;
+
+    Debug.Log(
+        "Eventos do ExerciseManager subscritos com sucesso.",
+        this
+    );
+}
