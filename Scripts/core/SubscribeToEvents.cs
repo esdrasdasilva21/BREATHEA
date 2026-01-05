@@ -22,3 +22,19 @@ public void SubscribeToEvents()
         this
     );
 }
+
+
+private void UnsubscribeFromEvents()
+{
+    if (exerciseManager == null)
+        return;
+
+    exerciseManager.OnExerciseStarted -= StartSession;
+    exerciseManager.OnCycleCompleted -= RegisterCycle;
+    exerciseManager.OnExerciseFinished -= ShowCompletionPanel;
+
+    Debug.Log(
+        "Eventos do ExerciseManager removidos.",
+        this
+    );
+}
