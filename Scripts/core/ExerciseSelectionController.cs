@@ -59,12 +59,26 @@ private void Start()
     UnsubscribeFromEvents();
 }
 
-    private void StartSession()
-    {
-        completedCycles = 0;
-        sessionDuration = 0f;
-        sessionStartTime = Time.time;
-    }
+   
+private void StartSession()
+{
+    // Reinicializar as estatísticas.
+    completedCycles = 0;
+    sessionDuration = 0f;
+
+    // Registar o início da sessão.
+    sessionStartTime = Time.time;
+
+    // Atualizar o estado da sessão.
+    isSessionActive = true;
+    hasCompletedSession = false;
+
+    Debug.Log(
+        "[ExerciseCompletionController] Nova sessão iniciada.",
+        this
+    );
+}
+
 
     private void RegisterCycle(int current, int total)
     {
