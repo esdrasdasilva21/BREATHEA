@@ -1,4 +1,5 @@
 private bool isSessionActive;
+private bool hasCompletedSession;
 public void SubscribeToEvents()
 {
     if (exerciseManager == null)
