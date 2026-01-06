@@ -38,3 +38,16 @@ private void UnsubscribeFromEvents()
         this
     );
 }
+
+private void OnEnable()
+{
+    if (!referencesAreValid)
+        return;
+
+    SubscribeToEvents();
+}
+
+private void OnDisable()
+{
+    UnsubscribeFromEvents();
+}
