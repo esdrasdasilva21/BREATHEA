@@ -1,3 +1,4 @@
+private bool isSessionActive;
 public void SubscribeToEvents()
 {
     if (exerciseManager == null)
