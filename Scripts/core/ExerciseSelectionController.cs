@@ -92,6 +92,20 @@ private void StartSession()
 
         return;
     }
+      // Validar os valores recebidos.
+    if (total <= 0)
+    {
+        Debug.LogWarning(
+            "Total de ciclos inválido.",
+            this
+        );
+
+        return;
+    }
+
+
+
+
 
     private void ShowCompletionPanel()
     {
