@@ -219,4 +219,34 @@ private void InitializeUI()
 }
 
 
+
+private void EndSession()
+{
+    if (!isSessionActive)
+    {
+        Debug.LogWarning(
+            "Não existe uma sessão ativa para finalizar.",
+            this
+        );
+
+        return;
+    }
+
+    // Calcular a duração total.
+    sessionDuration = Time.time - sessionStartTime;
+
+    // Garantir que a duração não é negativa.
+    sessionDuration = Mathf.Max(0f, sessionDuration);
+
+    // Atualizar o estado.
+    isSessionActive = false;
+    hasCompletedSession = true;
+
+    Debug.Log(
+        $"Sessão finalizada. Duração: {sessionDuration:F2} segundos.",
+        this
+    );
+}
+
+
 }
