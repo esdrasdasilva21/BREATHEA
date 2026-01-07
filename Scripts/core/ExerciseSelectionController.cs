@@ -80,9 +80,17 @@ private void StartSession()
 }
 
 
-    private void RegisterCycle(int current, int total)
+   private void RegisterCycle(int current, int total)
+{
+    // Verificar se existe uma sessão ativa.
+    if (!isSessionActive)
     {
-        completedCycles = current;
+        Debug.LogWarning(
+            "Ciclo ignorado: não existe uma sessão ativa.",
+            this
+        );
+
+        return;
     }
 
     private void ShowCompletionPanel()
