@@ -102,6 +102,19 @@ private void StartSession()
 
         return;
     }
+     current = Mathf.Max(0, current);
+
+    // Impedir que os ciclos ultrapassem o total.
+    current = Mathf.Min(current, total);
+
+    // Atualizar a contagem.
+    completedCycles = current;
+
+    Debug.Log(
+        $"Progresso do exercício: {completedCycles}/{total} ciclos.",
+        this
+    );
+}
 
 
 
