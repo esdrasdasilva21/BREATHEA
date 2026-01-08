@@ -315,5 +315,22 @@ private void EndSession()
 }
 
 
+private bool CanShowCompletionPanel()
+{
+    if (transitionController == null)
+        return false;
+
+    if (completionCanvasGroup == null)
+        return false;
+
+    if (exerciseNameText == null)
+        return false;
+
+    if (sessionStatsText == null)
+        return false;
+
+    return true;
+}
+
 
 }
