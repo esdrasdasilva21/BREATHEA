@@ -121,28 +121,16 @@ private void StartSession()
 
 
     private void ShowCompletionPanel()
+{
+    // Impedir conclusões repetidas.
+    if (hasCompletedSession || !isSessionActive)
     {
-        sessionDuration = Time.time - sessionStartTime;
-
-        string exerciseName =
-            exerciseManager.CurrentExercise.exerciseName;
-
-        exerciseNameText.text = "Exercício: " + exerciseName;
-
-        sessionStatsText.text =
-            "Ciclos concluídos: " + completedCycles + "\n" +
-            "Duração: " + Mathf.RoundToInt(sessionDuration) + " segundos";
-
-        SessionData session = new SessionData(
-            exerciseName,
-            completedCycles,
-            sessionDuration
+        Debug.LogWarning(
+            "Esta sessão já foi concluída ou não está ativa.",
+            this
         );
 
-        if (historyManager != null)
-            historyManager.AddSession(session);
-
-        transitionController.ShowPanel(completionCanvasGroup);
+        return;
     }
 
     private void ReturnToSelection()
