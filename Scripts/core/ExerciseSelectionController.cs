@@ -120,7 +120,8 @@ private void StartSession()
 
 
 
-    private void ShowCompletionPanel()
+   
+private void ShowCompletionPanel()
 {
     // Impedir conclusões repetidas.
     if (hasCompletedSession || !isSessionActive)
@@ -132,7 +133,9 @@ private void StartSession()
 
         return;
     }
-        EndSession();
+
+    // Finalizar a sessão e calcular a duração.
+    EndSession();
 
     // Validar o exercício atual.
     if (exerciseManager == null ||
@@ -145,6 +148,32 @@ private void StartSession()
 
         return;
     }
+
+    // Obter o nome do exercício.
+    string exerciseName =
+        exerciseManager.CurrentExercise.exerciseName;
+
+    // Atualizar a interface.
+    UpdateCompletionUI(exerciseName);
+
+    // Guardar os dados da sessão.
+    SaveSession(exerciseName);
+
+    // Apresentar o painel de conclusão.
+    if (transitionController != null &&
+        completionCanvasGroup != null)
+    {
+        transitionController.ShowPanel(
+            completionCanvasGroup
+        );
+    }
+
+    Debug.Log(
+        $"Exercício '{exerciseName}' concluído com sucesso!",
+        this
+    );
+}
+
 
     private void ReturnToSelection()
     {
