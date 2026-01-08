@@ -149,6 +149,15 @@ private void ShowCompletionPanel()
 
         return;
     }
+    if (!CanShowCompletionPanel())
+{
+    Debug.LogError(
+        "Não é possível apresentar o painel de conclusão.",
+        this
+    );
+
+    return;
+}
 
     // Obter o nome do exercício.
     string exerciseName =
