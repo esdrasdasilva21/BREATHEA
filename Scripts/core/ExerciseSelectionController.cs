@@ -132,6 +132,19 @@ private void StartSession()
 
         return;
     }
+        EndSession();
+
+    // Validar o exercício atual.
+    if (exerciseManager == null ||
+        exerciseManager.CurrentExercise == null)
+    {
+        Debug.LogError(
+            "Não foi possível obter o exercício atual.",
+            this
+        );
+
+        return;
+    }
 
     private void ReturnToSelection()
     {
