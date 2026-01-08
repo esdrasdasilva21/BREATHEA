@@ -121,6 +121,7 @@ private void StartSession()
 
 
    
+
 private void ShowCompletionPanel()
 {
     // Impedir conclusões repetidas.
