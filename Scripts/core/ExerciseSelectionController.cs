@@ -341,5 +341,22 @@ private bool CanShowCompletionPanel()
     return true;
 }
 
+private string FormatDuration(float duration)
+{
+    TimeSpan time = TimeSpan.FromSeconds(
+        Mathf.Max(0f, duration)
+    );
+
+    if (time.TotalHours >= 1)
+    {
+        return $"{(int)time.TotalHours:D2}:" +
+               $"{time.Minutes:D2}:" +
+               $"{time.Seconds:D2}";
+    }
+
+    return $"{time.Minutes:D2}:" +
+           $"{time.Seconds:D2}";
+}
+
 
 }
