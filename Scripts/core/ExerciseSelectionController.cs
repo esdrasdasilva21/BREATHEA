@@ -164,7 +164,7 @@ private void ShowCompletionPanel()
         exerciseManager.CurrentExercise.exerciseName;
 
     // Atualizar a interface.
-    UpdateCompletionUI(exerciseName);
+   UpdateCompletionUI(exerciseName);
 
     // Guardar os dados da sessão.
     SaveSession(exerciseName);
@@ -356,6 +356,33 @@ private string FormatDuration(float duration)
 
     return $"{time.Minutes:D2}:" +
            $"{time.Seconds:D2}";
+}
+
+
+private void UpdateCompletionUI(string exerciseName)
+{
+    if (exerciseNameText == null ||
+        sessionStatsText == null)
+    {
+        Debug.LogError(
+            "Não foi possível atualizar a interface de conclusão.",
+            this
+        );
+
+        return;
+    }
+
+    exerciseNameText.text =
+        $"Exercício: {exerciseName}";
+
+    sessionStatsText.text =
+        $"Ciclos concluídos: {completedCycles}\n" +
+        $"Duração: {FormatDuration(sessionDuration)}";
+
+    Debug.Log(
+        "Interface de conclusão atualizada.",
+        this
+    );
 }
 
 
