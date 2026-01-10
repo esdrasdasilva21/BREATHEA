@@ -1,6 +1,7 @@
 private bool isSessionActive;
 private bool hasCompletedSession;
-public void SubscribeToEvents()
+
+private void SubscribeToEvents()
 {
     if (exerciseManager == null)
     {
@@ -11,7 +12,8 @@ public void SubscribeToEvents()
 
         return;
     }
-        exerciseManager.OnExerciseStarted -= StartSession;
+
+    exerciseManager.OnExerciseStarted -= StartSession;
     exerciseManager.OnCycleCompleted -= RegisterCycle;
     exerciseManager.OnExerciseFinished -= ShowCompletionPanel;
 
@@ -24,7 +26,6 @@ public void SubscribeToEvents()
         this
     );
 }
-
 
 private void UnsubscribeFromEvents()
 {
