@@ -167,7 +167,41 @@ private void ShowCompletionPanel()
    UpdateCompletionUI(exerciseName);
 
     // Guardar os dados da sessão.
-    SaveSession(exerciseName);
+    
+private void SaveSession(string exerciseName)
+{
+    // Verificar se a gravação está ativada.
+    if (!saveSessionHistory)
+        return;
+
+    // Verificar se existe um gestor de histórico.
+    if (historyManager == null)
+    {
+        Debug.LogWarning(
+            "SessionHistoryManager não está atribuído. " +
+            "A sessão não será guardada.",
+            this
+        );
+
+        return;
+    }
+
+    // Criar os dados da sessão.
+    SessionData session = new SessionData(
+        exerciseName,
+        completedCycles,
+        sessionDuration
+    );
+
+    // Guardar no histórico.
+    historyManager.AddSession(session);
+
+    Debug.Log(
+        $"Sessão de '{exerciseName}' guardada com sucesso.",
+        this
+    );
+}
+
 
     // Apresentar o painel de conclusão.
     if (transitionController != null &&
