@@ -219,13 +219,68 @@ private void SaveSession(string exerciseName)
 }
 
 
-    private void ReturnToSelection()
+   
+private void ReturnToSelection()
+{
+    if (transitionController == null)
     {
-        transitionController.HidePanel(completionCanvasGroup);
-        transitionController.ShowPanel(
-            selectionPanel.GetComponent<CanvasGroup>()
+        Debug.LogError(
+            "UITransitionController não está disponível.",
+            this
         );
+
+        return;
     }
+
+    if (completionCanvasGroup == null)
+    {
+        Debug.LogError(
+            "CompletionCanvasGroup não está atribuído.",
+            this
+        );
+
+        return;
+    }
+
+    if (selectionPanel == null)
+    {
+        Debug.LogError(
+            "SelectionPanel não está atribuído.",
+            this
+        );
+
+        return;
+    }
+
+    // Obter o CanvasGroup do painel de seleção.
+    CanvasGroup selectionCanvasGroup =
+        selectionPanel.GetComponent<CanvasGroup>();
+
+    if (selectionCanvasGroup == null)
+    {
+        Debug.LogError(
+            "O SelectionPanel precisa de um CanvasGroup.",
+            selectionPanel
+        );
+
+        return;
+    }
+
+    // Esconder o painel de conclusão.
+    transitionController.HidePanel(
+        completionCanvasGroup
+    );
+
+    // Apresentar o painel de seleção.
+    transitionController.ShowPanel(
+        selectionCanvasGroup
+    );
+
+    Debug.Log(
+        "Regresso ao painel de seleção solicitado.",
+        this
+    );
+}
 
 private bool ValidateReferences()
 {
