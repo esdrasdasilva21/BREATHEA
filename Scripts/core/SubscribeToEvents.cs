@@ -42,7 +42,7 @@ private void UnsubscribeFromEvents()
     );
 }
 
-private void OnEnable()
+private void OnEnable() 
 {
     if (!referencesAreValid)
         return;
