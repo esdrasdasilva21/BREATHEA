@@ -103,6 +103,19 @@ private void OnDisable()
             this
         );
 
+           return;
+    }
+
+    if (duration <= 0f)
+    {
+        Debug.LogWarning(
+            "A duração da animação deve ser superior a zero.",
+            this
+        );
+
+        return;
+    }
+
         animationCoroutine = StartCoroutine(
             SphereAnimation(
                 startScale,
