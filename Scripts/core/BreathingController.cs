@@ -125,6 +125,7 @@ public class BreathingController : MonoBehaviour
                 return;
             }
 
+              StopSphereAnimation();
 
             animationCoroutine = StartCoroutine(
                 SphereAnimation(
@@ -134,6 +135,8 @@ public class BreathingController : MonoBehaviour
                 )
             );
         }
+
+
 
         // Animacao progressiva
         private IEnumerator SphereAnimation(
