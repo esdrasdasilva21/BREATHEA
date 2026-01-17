@@ -96,10 +96,12 @@ private void OnDisable()
     float endScale,
     float duration)
 {
-        if (animationCoroutine != null)
-        {
-            StopCoroutine(animationCoroutine);
-        }
+       if (breathingSphere == null)
+    {
+        Debug.LogError(
+            "Não foi possível iniciar a animação: BreathingSphere não encontrada.",
+            this
+        );
 
         animationCoroutine = StartCoroutine(
             SphereAnimation(
