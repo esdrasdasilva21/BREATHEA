@@ -91,11 +91,11 @@ private void OnDisable()
     }
 
     // Iniciar animacao da esfera
-    private void AnimateSphere(
-        float startScale,
-        float endScale,
-        float duration)
-    {
+   private void AnimateSphere(
+    float startScale,
+    float endScale,
+    float duration)
+{
         if (animationCoroutine != null)
         {
             StopCoroutine(animationCoroutine);
