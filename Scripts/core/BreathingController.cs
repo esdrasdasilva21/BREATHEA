@@ -1,8 +1,22 @@
-
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
+public class BreathingController : MonoBehaviour
+{
+    [Header("References")]
+    [SerializeField] private ExerciseManager exerciseManager;
+
+    [SerializeField] private Transform breathingSphere;
+
+    [SerializeField] private Text instructionText;
+
+    [Header("Animation Settings")]
+    [SerializeField] private float minScale = 1f;
+
+    [SerializeField] private float maxScale = 2f;
+
+    private Coroutine animationCoroutine;
 public class BreathingController : MonoBehaviour
 {
     [Header("References")]
