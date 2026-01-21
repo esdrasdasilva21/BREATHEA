@@ -230,5 +230,11 @@ public class BreathingController : MonoBehaviour
     exerciseManager.OnExerciseFinished += HandleFinished;
     exerciseManager.OnExerciseStopped += HandleStopped;
 
-    }
+        Debug.Log(
+        "Eventos do BreathingController subscritos com sucesso.",
+        this
+    );
 }
+
+    }
+
