@@ -223,6 +223,12 @@ public class BreathingController : MonoBehaviour
     exerciseManager.OnExhaleStarted -= HandleExhale;
     exerciseManager.OnExerciseFinished -= HandleFinished;
     exerciseManager.OnExerciseStopped -= HandleStopped;
+    
+
+    exerciseManager.OnInhaleStarted += HandleInhale;
+    exerciseManager.OnExhaleStarted += HandleExhale;
+    exerciseManager.OnExerciseFinished += HandleFinished;
+    exerciseManager.OnExerciseStopped += HandleStopped;
 
     }
 }
