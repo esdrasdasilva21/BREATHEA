@@ -297,7 +297,12 @@ public class BreathingController : MonoBehaviour
         maxScale
     );
 }
+private void Awake()
+{
+    ValidateAnimationSettings();
 
+    referencesAreValid = ValidateReferences();
+}
 }
 
 
