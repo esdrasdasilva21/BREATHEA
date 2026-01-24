@@ -288,6 +288,16 @@ public class BreathingController : MonoBehaviour
         );
     }
 
+    private void ValidateAnimationSettings()
+{
+    minScale = Mathf.Max(0.01f, minScale);
+
+    maxScale = Mathf.Max(
+        minScale,
+        maxScale
+    );
+}
+
 }
 
 
