@@ -32,20 +32,7 @@ public class BreathingController : MonoBehaviour
 
     private Coroutine animationCoroutine;
 
-    private void OnEnable()
-    {
-        if (exerciseManager == null)
-            return;
-
-        exerciseManager.OnInhaleStarted += HandleInhale;
-
-        exerciseManager.OnExhaleStarted += HandleExhale;
-
-        exerciseManager.OnExerciseFinished += HandleFinished;
-
-        exerciseManager.OnExerciseStopped += HandleStopped;
-    }
-
+    
     private void OnDisable()
     {
         if (exerciseManager == null)
@@ -191,5 +178,24 @@ public class BreathingController : MonoBehaviour
 
         isValid = false;
     }
+    if (breathingSphere == null)
+    {
+        Debug.LogError(
+            "BreathingSphere não foi atribuído no Inspector.",
+            this
+        );
 
+        isValid = false;
+    }
+    if (instructionText == null)
+    {
+        Debug.LogError(
+            "InstructionText não foi atribuído no Inspector.",
+            this
+        );
+
+        isValid = false;
+    }
+
+    return isValid;
 }
