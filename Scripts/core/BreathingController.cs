@@ -177,4 +177,19 @@ public class BreathingController : MonoBehaviour
                 Vector3.one * minScale;
         }
     }
+
+    private bool ValidateReferences()
+{
+    bool isValid = true;
+
+    if (exerciseManager == null)
+    {
+        Debug.LogError(
+            "ExerciseManager não foi atribuído no Inspector.",
+            this
+        );
+
+        isValid = false;
+    }
+
 }
