@@ -1,56 +1,29 @@
-private bool isSessionActive;
-private bool hasCompletedSession;
-
-private void SubscribeToEvents()
+public class ExerciseCompletionController : MonoBehaviour
 {
-    if (exerciseManager == null)
-    {
-        Debug.LogError(
-            "Não foi possível subscrever os eventos: ExerciseManager não encontrado.",
-            this
-        );
+    // Referências e restantes campos da classe
 
-        return;
+    private bool isSessionActive;
+    private bool hasCompletedSession;
+
+    private void SubscribeToEvents()
+    {
+        // Implementação
     }
 
-    exerciseManager.OnExerciseStarted -= StartSession;
-    exerciseManager.OnCycleCompleted -= RegisterCycle;
-    exerciseManager.OnExerciseFinished -= ShowCompletionPanel;
+    private void UnsubscribeFromEvents()
+    {
+        // Implementação
+    }
 
-    exerciseManager.OnExerciseStarted += StartSession;
-    exerciseManager.OnCycleCompleted += RegisterCycle;
-    exerciseManager.OnExerciseFinished += ShowCompletionPanel;
+    private void OnEnable()
+    {
+        // Implementação
+    }
 
-    Debug.Log(
-        "Eventos do ExerciseManager subscritos com sucesso.",
-        this
-    );
-}
+    private void OnDisable()
+    {
+        // Implementação
+    }
 
-private void UnsubscribeFromEvents()
-{
-    if (exerciseManager == null)
-        return;
-
-    exerciseManager.OnExerciseStarted -= StartSession;
-    exerciseManager.OnCycleCompleted -= RegisterCycle;
-    exerciseManager.OnExerciseFinished -= ShowCompletionPanel;
-
-    Debug.Log(
-        "Eventos do ExerciseManager removidos.",
-        this
-    );
-}
-
-private void OnEnable() 
-{
-    if (!referencesAreValid)
-        return;
-
-    SubscribeToEvents();
-}
-
-private void OnDisable()
-{
-    UnsubscribeFromEvents();
+    // Restantes métodos da classe
 }
