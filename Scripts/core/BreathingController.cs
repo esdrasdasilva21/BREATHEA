@@ -240,6 +240,8 @@ private void UnsubscribeFromEvents()
 {
     if (exerciseManager == null)
         return;
-
+     exerciseManager.OnInhaleStarted -= HandleInhale;
+     exerciseManager.OnExhaleStarted -= HandleExhale;
     }
+
 
