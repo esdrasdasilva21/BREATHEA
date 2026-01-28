@@ -40,15 +40,9 @@ private void OnEnable()
     SubscribeToEvents();
 }
     
-   private void OnDisable()
+private void OnDisable()
 {
-    if (exerciseManager == null)
-        return;
-
-    exerciseManager.OnInhaleStarted -= HandleInhale;
-    exerciseManager.OnExhaleStarted -= HandleExhale;
-    exerciseManager.OnExerciseFinished -= HandleFinished;
-    exerciseManager.OnExerciseStopped -= HandleStopped;
+    UnsubscribeFromEvents();
 }
 
     private void Start()
