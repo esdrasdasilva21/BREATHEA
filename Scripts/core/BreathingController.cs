@@ -244,6 +244,11 @@ private void UnsubscribeFromEvents()
      exerciseManager.OnExhaleStarted -= HandleExhale;
     exerciseManager.OnExerciseFinished -= HandleFinished;
     exerciseManager.OnExerciseStopped -= HandleStopped;
+       Debug.Log(
+        "Eventos do BreathingController removidos.",
+        this
+    );
+}
     }
 
 
