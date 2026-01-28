@@ -32,15 +32,12 @@ public class BreathingController : MonoBehaviour
     public float maxScale = 2f;
 
     private Coroutine animationCoroutine;
-  private void OnEnable()
+private void OnEnable()
 {
     if (!referencesAreValid)
         return;
 
-    exerciseManager.OnInhaleStarted += HandleInhale;
-    exerciseManager.OnExhaleStarted += HandleExhale;
-    exerciseManager.OnExerciseFinished += HandleFinished;
-    exerciseManager.OnExerciseStopped += HandleStopped;
+    SubscribeToEvents();
 }
     
    private void OnDisable()
