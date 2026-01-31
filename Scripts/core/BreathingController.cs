@@ -51,6 +51,10 @@ public class BreathingController : MonoBehaviour
         }
 
         // Quando comeca a inspiracao
+        private const string INHALE_MESSAGE = "INSPIRAR";
+         private const string EXHALE_MESSAGE = "EXPIRAR";
+        private const string FINISHED_MESSAGE = "EXERCICIO CONCLUIDO!";
+        private const string STOPPED_MESSAGE = "EXERCICIO INTERROMPIDO";
         private void HandleInhale(float duration)
         {
             SetInstruction("INSPIRAR");
