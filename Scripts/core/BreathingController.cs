@@ -55,9 +55,9 @@ public class BreathingController : MonoBehaviour
          private const string EXHALE_MESSAGE = "EXPIRAR";
         private const string FINISHED_MESSAGE = "EXERCICIO CONCLUIDO!";
         private const string STOPPED_MESSAGE = "EXERCICIO INTERROMPIDO";
-        private void HandleInhale(float duration)
+       private void HandleInhale(float duration)
         {
-            SetInstruction("INSPIRAR");
+            SetInstruction(INHALE_MESSAGE);
 
             AnimateSphere(minScale, maxScale, duration);
         }
@@ -65,7 +65,7 @@ public class BreathingController : MonoBehaviour
         // Quando comeca a expiracao
         private void HandleExhale(float duration)
         {
-            SetInstruction("EXPIRAR");
+            SetInstruction(EXHALE_MESSAGE);
 
             AnimateSphere(maxScale, minScale, duration);
         }
