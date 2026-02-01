@@ -43,19 +43,16 @@ public class BreathingController : MonoBehaviour
     exerciseManager.OnExerciseStopped += HandleStopped;
 }
     
-    private void OnDisable()
-    {
-        if (exerciseManager == null)
-            return;
+   private void OnDisable()
+{
+    if (exerciseManager == null)
+        return;
 
-        exerciseManager.OnInhaleStarted -= HandleInhale;
-
-        exerciseManager.OnExhaleStarted -= HandleExhale;
-
-        exerciseManager.OnExerciseFinished -= HandleFinished;
-
-        exerciseManager.OnExerciseStopped -= HandleStopped;
-    }
+    exerciseManager.OnInhaleStarted -= HandleInhale;
+    exerciseManager.OnExhaleStarted -= HandleExhale;
+    exerciseManager.OnExerciseFinished -= HandleFinished;
+    exerciseManager.OnExerciseStopped -= HandleStopped;
+}
 
     private void Start()
     {
