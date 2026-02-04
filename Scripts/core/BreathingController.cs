@@ -244,6 +244,11 @@ private void StopSphereAnimation()
 {
     if (animationCoroutine == null)
         return;
+
+    StopCoroutine(animationCoroutine);
+    animationCoroutine = null;
+}
+
     }
 
 
