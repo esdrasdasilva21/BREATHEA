@@ -253,6 +253,16 @@ private void AnimateSphere(
     float endScale,
     float duration)
 {
+    StopSphereAnimation();
+
+    animationCoroutine = StartCoroutine(
+        SphereAnimation(
+            startScale,
+            endScale,
+            duration
+        )
+    );
+}
 
     }
 
