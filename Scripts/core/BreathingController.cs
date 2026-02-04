@@ -148,20 +148,16 @@ private void OnDisable()
     }
 
     // Restaurar tamanho original
-    private void ResetSphere()
-    {
-        if (animationCoroutine != null)
-        {
-            StopCoroutine(animationCoroutine);
-            animationCoroutine = null;
-        }
+   private void ResetSphere()
+{
+    StopSphereAnimation();
 
-        if (breathingSphere != null)
-        {
-            breathingSphere.localScale =
-                Vector3.one * minScale;
-        }
-    }
+    if (breathingSphere == null)
+        return;
+
+    breathingSphere.localScale =
+        Vector3.one * minScale;
+}
 
     private bool ValidateReferences()
 {
