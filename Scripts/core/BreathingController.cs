@@ -240,6 +240,10 @@ private void UnsubscribeFromEvents()
         this
     );
 }
+private void StopSphereAnimation()
+{
+    if (animationCoroutine == null)
+        return;
     }
 
 
