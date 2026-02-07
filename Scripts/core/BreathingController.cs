@@ -1,3 +1,4 @@
+
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
@@ -6,260 +7,89 @@ public class BreathingController : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private ExerciseManager exerciseManager;
-
     [SerializeField] private Transform breathingSphere;
-
     [SerializeField] private Text instructionText;
 
     [Header("Animation Settings")]
     [SerializeField] private float minScale = 1f;
-
     [SerializeField] private float maxScale = 2f;
 
     private Coroutine animationCoroutine;
+
     private bool referencesAreValid;
-    public class BreathingController : MonoBehaviour
+
+    private const string INHALE_MESSAGE = "INSPIRAR";
+    private const string EXHALE_MESSAGE = "EXPIRAR";
+    private const string FINISHED_MESSAGE = "EXERCICIO CONCLUIDO!";
+    private const string STOPPED_MESSAGE = "EXERCICIO INTERROMPIDO";
+
+    private void Awake()
     {
-        [Header("References")]
-        public ExerciseManager exerciseManager;
+        ValidateAnimationSettings();
 
-        public Transform breathingSphere;
-
-        public Text instructionText;
-
-        [Header("Animation Settings")]
-        public float minScale = 1f;
-        public float maxScale = 2f;
-
-        private Coroutine animationCoroutine;
-        private void OnEnable()
-        {
-            if (!referencesAreValid)
-                return;
-
-            SubscribeToEvents();
-        }
-
-        private void OnDisable()
-        {
-            UnsubscribeFromEvents();
-
-            isBreathingActive = false;
-
-            StopSphereAnimation();
-        }
-
-        private void Start()
-        {
-            ResetSphere();
-        }
-
-        // Quando comeca a inspiracao
-        private const string INHALE_MESSAGE = "INSPIRAR";
-         private const string EXHALE_MESSAGE = "EXPIRAR";
-        private const string FINISHED_MESSAGE = "EXERCICIO CONCLUIDO!";
-        private const string STOPPED_MESSAGE = "EXERCICIO INTERROMPIDO";
-        private void HandleInhale(float duration)
-        {
-            isBreathingActive = true;
-
-            SetInstruction(INHALE_MESSAGE);
-
-            AnimateSphere(minScale, maxScale, duration);
-        }
-
-        // Quando comeca a expiracao
-        private void HandleExhale(float duration)
-        {
-            SetInstruction(EXHALE_MESSAGE);
-
-            AnimateSphere(maxScale, minScale, duration);
-        }
-
-        // Quando o exercicio termina
-       private void HandleFinished()
-        {
-            isBreathingActive = false;
-
-            SetInstruction(FINISHED_MESSAGE);
-
-            ResetSphere();
-        }
-
-        // Quando o exercicio e interrompido
-       private void HandleStopped()
-        {
-            isBreathingActive = false;
-
-            SetInstruction(STOPPED_MESSAGE);
-
-            ResetSphere();
-        }
-        private void SetInstruction(string message)
-{
-    if (instructionText == null)
-    {
-        Debug.LogWarning(
-            "Não foi possível atualizar a instrução: InstructionText não encontrado.",
-            this
-        );
-
-        return;
+        referencesAreValid = ValidateReferences();
     }
 
-    if (string.IsNullOrWhiteSpace(message))
+    private void OnEnable()
     {
-        Debug.LogWarning(
-            "Não foi possível atualizar a instrução: mensagem vazia ou inválida.",
-            this
-        );
+        if (!referencesAreValid)
+            return;
 
-        return;
+        SubscribeToEvents();
     }
 
-    if (instructionText.text == message)
-        return;
+    private void Start()
+    {
+        ResetSphere();
+    }
 
-    instructionText.text = message;
-}
+    private void OnDisable()
+    {
+        UnsubscribeFromEvents();
 
-        // Iniciar animacao da esfera
-        private void AnimateSphere(
-         float startScale,
-         float endScale,
-         float duration)
+        ResetSphere();
+    }
+
+    // Validar referências necessárias.
+    private bool ValidateReferences()
+    {
+        bool isValid = true;
+
+        if (exerciseManager == null)
         {
-            if (breathingSphere == null)
-            {
-                Debug.LogError(
-                    "Não foi possível iniciar a animação: BreathingSphere não encontrada.",
-                    this
-                );
-
-                return;
-            }
-
-            if (duration <= 0f)
-            {
-                Debug.LogWarning(
-                    "A duração da animação deve ser superior a zero.",
-                    this
-                );
-
-                return;
-            }
-            if (startScale <= 0f || endScale <= 0f)
-            {
-                Debug.LogWarning(
-                    "As escalas da animação devem ser superiores a zero.",
-                    this
-                );
-
-                return;
-            }
-
-              StopSphereAnimation();
-
-            animationCoroutine = StartCoroutine(
-                SphereAnimation(
-                    startScale,
-                    endScale,
-                    duration
-                )
+            Debug.LogError(
+                "ExerciseManager não foi atribuído no Inspector.",
+                this
             );
+
+            isValid = false;
         }
 
+        if (breathingSphere == null)
+        {
+            Debug.LogError(
+                "BreathingSphere não foi atribuída no Inspector.",
+                this
+            );
 
+            isValid = false;
+        }
 
-        // Animacao progressiva
-       private IEnumerator SphereAnimation(
-    float startScale,
-    float endScale,
-    float duration)
-{
-    float elapsed = 0f;
+        return isValid;
+    }
 
-    while (elapsed < duration)
+    // Validar configurações da animação.
+    private void ValidateAnimationSettings()
     {
-        elapsed += Time.deltaTime;
+        minScale = Mathf.Max(0.01f, minScale);
 
-        float progress = Mathf.Clamp01(
-            elapsed / duration
+        maxScale = Mathf.Max(
+            minScale,
+            maxScale
         );
-
-        float smoothProgress = Mathf.SmoothStep(
-            0f,
-            1f,
-            progress
-        );
-
-        float currentScale = Mathf.Lerp(
-            startScale,
-            endScale,
-            smoothProgress
-        );
-
-        breathingSphere.localScale =
-            Vector3.one * currentScale;
-
-        yield return null;
     }
 
-    breathingSphere.localScale =
-        Vector3.one * endScale;
-
-    animationCoroutine = null;
-}
-        // Restaurar tamanho original
-        private void ResetSphere()
-        {
-            isBreathingActive = false;
-
-            StopSphereAnimation();
-
-            if (breathingSphere == null)
-                return;
-
-            breathingSphere.localScale =
-                Vector3.one * minScale;
-        }
-
-        private bool ValidateReferences()
-        {
-            bool isValid = true;
-
-            if (exerciseManager == null)
-            {
-                Debug.LogError(
-                    "ExerciseManager não foi atribuído no Inspector.",
-                    this
-                );
-
-                isValid = false;
-            }
-            if (breathingSphere == null)
-            {
-                Debug.LogError(
-                    "BreathingSphere não foi atribuído no Inspector.",
-                    this
-                );
-
-                isValid = false;
-            }
-            if (instructionText == null)
-            {
-                Debug.LogError(
-                    "InstructionText não foi atribuído no Inspector.",
-                    this
-                );
-
-                isValid = false;
-            }
-
-            return isValid;
-        }
-
-    }
+    // Subscrever os eventos.
     private void SubscribeToEvents()
     {
         if (exerciseManager == null)
@@ -271,11 +101,11 @@ public class BreathingController : MonoBehaviour
 
             return;
         }
+
         exerciseManager.OnInhaleStarted -= HandleInhale;
         exerciseManager.OnExhaleStarted -= HandleExhale;
         exerciseManager.OnExerciseFinished -= HandleFinished;
         exerciseManager.OnExerciseStopped -= HandleStopped;
-
 
         exerciseManager.OnInhaleStarted += HandleInhale;
         exerciseManager.OnExhaleStarted += HandleExhale;
@@ -283,37 +113,135 @@ public class BreathingController : MonoBehaviour
         exerciseManager.OnExerciseStopped += HandleStopped;
 
         Debug.Log(
-        "Eventos do BreathingController subscritos com sucesso.",
-        this
-    );
+            "Eventos do BreathingController subscritos com sucesso.",
+            this
+        );
     }
 
+    // Remover as subscrições dos eventos.
     private void UnsubscribeFromEvents()
     {
         if (exerciseManager == null)
             return;
+
         exerciseManager.OnInhaleStarted -= HandleInhale;
         exerciseManager.OnExhaleStarted -= HandleExhale;
         exerciseManager.OnExerciseFinished -= HandleFinished;
         exerciseManager.OnExerciseStopped -= HandleStopped;
-        Debug.Log(
-         "Eventos do BreathingController removidos.",
-         this
-     );
     }
-    private void StopSphereAnimation()
+
+    // Quando começa a inspiração.
+    private void HandleInhale(float duration)
     {
-        if (animationCoroutine == null)
+        SetInstruction(INHALE_MESSAGE);
+
+        AnimateSphere(
+            minScale,
+            maxScale,
+            duration
+        );
+    }
+
+    // Quando começa a expiração.
+    private void HandleExhale(float duration)
+    {
+        SetInstruction(EXHALE_MESSAGE);
+
+        AnimateSphere(
+            maxScale,
+            minScale,
+            duration
+        );
+    }
+
+    // Quando o exercício termina.
+    private void HandleFinished()
+    {
+        SetInstruction(FINISHED_MESSAGE);
+
+        ResetSphere();
+    }
+
+    // Quando o exercício é interrompido.
+    private void HandleStopped()
+    {
+        SetInstruction(STOPPED_MESSAGE);
+
+        ResetSphere();
+    }
+
+    // Atualizar a instrução apresentada.
+    private void SetInstruction(string message)
+    {
+        if (instructionText == null)
+        {
+            Debug.LogWarning(
+                "InstructionText não foi encontrado.",
+                this
+            );
+
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(message))
+        {
+            Debug.LogWarning(
+                "Não é possível apresentar uma instrução vazia.",
+                this
+            );
+
+            return;
+        }
+
+        if (instructionText.text == message)
             return;
 
-        StopCoroutine(animationCoroutine);
-        animationCoroutine = null;
+        instructionText.text = message;
     }
+
+    // Iniciar a animação da esfera.
     private void AnimateSphere(
         float startScale,
         float endScale,
         float duration)
     {
+        if (breathingSphere == null)
+        {
+            Debug.LogError(
+                "Não foi possível iniciar a animação: BreathingSphere não encontrada.",
+                this
+            );
+
+            return;
+        }
+
+        if (duration <= 0f ||
+            float.IsNaN(duration) ||
+            float.IsInfinity(duration))
+        {
+            Debug.LogWarning(
+                "A duração da animação deve ser um valor positivo e válido.",
+                this
+            );
+
+            return;
+        }
+
+        if (startScale <= 0f ||
+            endScale <= 0f ||
+            float.IsNaN(startScale) ||
+            float.IsNaN(endScale) ||
+            float.IsInfinity(startScale) ||
+            float.IsInfinity(endScale))
+        {
+            Debug.LogWarning(
+                "As escalas da animação devem ser valores positivos e válidos.",
+                this
+            );
+
+            return;
+        }
+
         StopSphereAnimation();
 
         animationCoroutine = StartCoroutine(
@@ -325,22 +253,66 @@ public class BreathingController : MonoBehaviour
         );
     }
 
-    private void ValidateAnimationSettings()
-{
-    minScale = Mathf.Max(0.01f, minScale);
+    // Interromper a animação em execução.
+    private void StopSphereAnimation()
+    {
+        if (animationCoroutine == null)
+            return;
 
-    maxScale = Mathf.Max(
-        minScale,
-        maxScale
-    );
+        StopCoroutine(animationCoroutine);
+
+        animationCoroutine = null;
+    }
+
+    // Executar a animação progressiva.
+    private IEnumerator SphereAnimation(
+        float startScale,
+        float endScale,
+        float duration)
+    {
+        float elapsed = 0f;
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+
+            float progress = Mathf.Clamp01(
+                elapsed / duration
+            );
+
+            float smoothProgress = Mathf.SmoothStep(
+                0f,
+                1f,
+                progress
+            );
+
+            float currentScale = Mathf.Lerp(
+                startScale,
+                endScale,
+                smoothProgress
+            );
+
+            breathingSphere.localScale =
+                Vector3.one * currentScale;
+
+            yield return null;
+        }
+
+        breathingSphere.localScale =
+            Vector3.one * endScale;
+
+        animationCoroutine = null;
+    }
+
+    // Restaurar o tamanho original da esfera.
+    private void ResetSphere()
+    {
+        StopSphereAnimation();
+
+        if (breathingSphere == null)
+            return;
+
+        breathingSphere.localScale =
+            Vector3.one * minScale;
+    }
 }
-private void Awake()
-{
-    ValidateAnimationSettings();
-
-    referencesAreValid = ValidateReferences();
-}
-private bool isBreathingActive; 
-}
-
-
