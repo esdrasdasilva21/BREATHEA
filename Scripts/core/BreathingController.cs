@@ -55,8 +55,10 @@ public class BreathingController : MonoBehaviour
          private const string EXHALE_MESSAGE = "EXPIRAR";
         private const string FINISHED_MESSAGE = "EXERCICIO CONCLUIDO!";
         private const string STOPPED_MESSAGE = "EXERCICIO INTERROMPIDO";
-       private void HandleInhale(float duration)
+        private void HandleInhale(float duration)
         {
+            isBreathingActive = true;
+
             SetInstruction(INHALE_MESSAGE);
 
             AnimateSphere(minScale, maxScale, duration);
@@ -329,6 +331,7 @@ private void Awake()
 
     referencesAreValid = ValidateReferences();
 }
+private bool isBreathingActive; 
 }
 
 
