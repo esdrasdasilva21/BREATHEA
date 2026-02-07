@@ -73,13 +73,15 @@ public class BreathingController : MonoBehaviour
         }
 
         // Quando o exercicio termina
-        private void HandleFinished()
+       private void HandleFinished()
         {
-            SetInstruction("EXERCICIO CONCLUIDO!");
+            isBreathingActive = false;
+
+            SetInstruction(FINISHED_MESSAGE);
 
             ResetSphere();
         }
-
+        
         // Quando o exercicio e interrompido
         private void HandleStopped()
         {
