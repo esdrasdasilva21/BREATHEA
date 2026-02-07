@@ -81,15 +81,16 @@ public class BreathingController : MonoBehaviour
 
             ResetSphere();
         }
-        
+
         // Quando o exercicio e interrompido
-        private void HandleStopped()
+       private void HandleStopped()
         {
+            isBreathingActive = false;
+
             SetInstruction(STOPPED_MESSAGE);
 
             ResetSphere();
         }
-
         private void SetInstruction(string message)
 {
     if (instructionText == null)
