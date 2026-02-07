@@ -43,6 +43,10 @@ public class BreathingController : MonoBehaviour
         private void OnDisable()
         {
             UnsubscribeFromEvents();
+
+            isBreathingActive = false;
+
+            StopSphereAnimation();
         }
 
         private void Start()
@@ -209,6 +213,8 @@ public class BreathingController : MonoBehaviour
         // Restaurar tamanho original
         private void ResetSphere()
         {
+            isBreathingActive = false;
+
             StopSphereAnimation();
 
             if (breathingSphere == null)
