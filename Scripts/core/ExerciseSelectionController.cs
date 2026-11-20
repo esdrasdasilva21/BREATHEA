@@ -2,123 +2,98 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class ExerciseSelectionController : MonoBehaviour
+public class ExerciseCompletionController : MonoBehaviour
 {
     [Header("References")]
     public ExerciseManager exerciseManager;
+    public SessionHistoryManager historyManager;
     public UITransitionController transitionController;
 
-    [Header("Selection Panel")]
+    [Header("Panels")]
+    public GameObject completionPanel;
     public GameObject selectionPanel;
-    public CanvasGroup selectionCanvasGroup;
 
-    [Header("Exercise Buttons")]
-    public Button exercise1Button;
-    public Button exercise2Button;
-    public Button exercise3Button;
-    public Button startExerciseButton;
-    public Button clearSelectionButton;
+    [Header("Canvas Groups")]
+    public CanvasGroup completionCanvasGroup;
 
-    [Header("Description")]
-    public Text exerciseDescription;
+    [Header("UI")]
+    public Button backToSelectionButton;
+    public Text exerciseNameText;
+    public Text sessionStatsText;
 
-    [Header("Selection Colors")]
-    public Color normalColor = Color.white;
-    public Color selectedColor = new Color(0.55f, 0.85f, 0.65f);
-
-    private int selectedExerciseIndex = -1;
-    private Button[] exerciseButtons;
+    private int completedCycles;
+    private float sessionDuration;
+    private float sessionStartTime;
 
     private void Start()
     {
-        exerciseButtons = new Button[]
-        {
-            exercise1Button,
-            exercise2Button,
-            exercise3Button
-        };
+        completionPanel.SetActive(false);
 
-        exercise1Button.onClick.AddListener(() => SelectExercise(0));
-        exercise2Button.onClick.AddListener(() => SelectExercise(1));
-        exercise3Button.onClick.AddListener(() => SelectExercise(2));
-
-        startExerciseButton.onClick.AddListener(StartSelectedExercise);
-        clearSelectionButton.onClick.AddListener(ClearSelection);
-
-        startExerciseButton.interactable = false;
-        exerciseDescription.text = "Seleciona um exercício";
-
-        UpdateButtonColors();
+        backToSelectionButton.onClick.AddListener(ReturnToSelection);
     }
 
     private void OnEnable()
     {
-        if (exerciseManager != null)
-            exerciseManager.OnExerciseStopped += ShowSelectionPanel;
+        if (exerciseManager == null)
+            return;
+
+        exerciseManager.OnExerciseStarted += StartSession;
+        exerciseManager.OnCycleCompleted += RegisterCycle;
+        exerciseManager.OnExerciseFinished += ShowCompletionPanel;
     }
 
     private void OnDisable()
     {
-        if (exerciseManager != null)
-            exerciseManager.OnExerciseStopped -= ShowSelectionPanel;
-    }
-
-    private void SelectExercise(int index)
-    {
-        if (index < 0 || index >= exerciseManager.exercises.Count)
+        if (exerciseManager == null)
             return;
 
-        ExerciseData exercise = exerciseManager.exercises[index];
-
-        selectedExerciseIndex = index;
-
-        exerciseDescription.text =
-            exercise.exerciseName + "\n\n" +
-            "Inspirar: " + exercise.inhaleDuration + " segundos\n" +
-            "Expirar: " + exercise.exhaleDuration + " segundos\n" +
-            "Ciclos: " + exercise.cycles;
-
-        startExerciseButton.interactable = true;
-
-        UpdateButtonColors();
+        exerciseManager.OnExerciseStarted -= StartSession;
+        exerciseManager.OnCycleCompleted -= RegisterCycle;
+        exerciseManager.OnExerciseFinished -= ShowCompletionPanel;
     }
 
-    private void ClearSelection()
+    private void StartSession()
     {
-        selectedExerciseIndex = -1;
-
-        exerciseDescription.text = "Seleciona um exercício";
-        startExerciseButton.interactable = false;
-
-        UpdateButtonColors();
+        completedCycles = 0;
+        sessionDuration = 0f;
+        sessionStartTime = Time.time;
     }
 
-    private void UpdateButtonColors()
+    private void RegisterCycle(int current, int total)
     {
-        for (int i = 0; i < exerciseButtons.Length; i++)
-        {
-            ColorBlock colors = exerciseButtons[i].colors;
-
-            colors.normalColor = (i == selectedExerciseIndex)
-                ? selectedColor
-                : normalColor;
-
-            exerciseButtons[i].colors = colors;
-        }
+        completedCycles = current;
     }
 
-    private void StartSelectedExercise()
+    private void ShowCompletionPanel()
     {
-        if (selectedExerciseIndex < 0 || exerciseManager.IsRunning)
-            return;
+        sessionDuration = Time.time - sessionStartTime;
 
-        transitionController.HidePanel(selectionCanvasGroup);
+        string exerciseName =
+            exerciseManager.CurrentExercise.exerciseName;
 
-        exerciseManager.StartExercise(selectedExerciseIndex);
+        exerciseNameText.text = "Exercício: " + exerciseName;
+
+        sessionStatsText.text =
+            "Ciclos concluídos: " + completedCycles + "\n" +
+            "Duração: " + Mathf.RoundToInt(sessionDuration) + " segundos";
+
+        SessionData session = new SessionData(
+            exerciseName,
+            completedCycles,
+            sessionDuration
+        );
+
+        if (historyManager != null)
+            historyManager.AddSession(session);
+
+        transitionController.ShowPanel(completionCanvasGroup);
     }
 
-    private void ShowSelectionPanel()
+    private void ReturnToSelection()
     {
-        transitionController.ShowPanel(selectionCanvasGroup);
+        transitionController.HidePanel(completionCanvasGroup);
+        transitionController.ShowPanel(
+            selectionPanel.GetComponent<CanvasGroup>()
+        );
     }
 }
