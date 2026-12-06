@@ -139,42 +139,44 @@ public class BreathingController : MonoBehaviour
 
 
         // Animacao progressiva
-        private IEnumerator SphereAnimation(
-            float startScale,
-            float endScale,
-            float duration)
-        {
-            float elapsed = 0f;
+       private IEnumerator SphereAnimation(
+    float startScale,
+    float endScale,
+    float duration)
+{
+    float elapsed = 0f;
 
-            while (elapsed < duration)
-            {
-                elapsed += Time.deltaTime;
+    while (elapsed < duration)
+    {
+        elapsed += Time.deltaTime;
 
-                float progress = Mathf.Clamp01(
-                    elapsed / duration
-                );
+        float progress = Mathf.Clamp01(
+            elapsed / duration
+        );
 
-                float smoothProgress =
-                    Mathf.SmoothStep(0f, 1f, progress);
+        float smoothProgress = Mathf.SmoothStep(
+            0f,
+            1f,
+            progress
+        );
 
-                float currentScale = Mathf.Lerp(
-                    startScale,
-                    endScale,
-                    smoothProgress
-                );
+        float currentScale = Mathf.Lerp(
+            startScale,
+            endScale,
+            smoothProgress
+        );
 
-                breathingSphere.localScale =
-                    Vector3.one * currentScale;
+        breathingSphere.localScale =
+            Vector3.one * currentScale;
 
-                yield return null;
-            }
+        yield return null;
+    }
 
-            breathingSphere.localScale =
-                Vector3.one * endScale;
+    breathingSphere.localScale =
+        Vector3.one * endScale;
 
-            animationCoroutine = null;
-        }
-
+    animationCoroutine = null;
+}
         // Restaurar tamanho original
         private void ResetSphere()
         {
