@@ -83,12 +83,32 @@ public class BreathingController : MonoBehaviour
         }
 
         private void SetInstruction(string message)
-        {
-            if (instructionText != null)
-            {
-                instructionText.text = message;
-            }
-        }
+{
+    if (instructionText == null)
+    {
+        Debug.LogWarning(
+            "Não foi possível atualizar a instrução: InstructionText não encontrado.",
+            this
+        );
+
+        return;
+    }
+
+    if (string.IsNullOrWhiteSpace(message))
+    {
+        Debug.LogWarning(
+            "Não foi possível atualizar a instrução: mensagem vazia ou inválida.",
+            this
+        );
+
+        return;
+    }
+
+    if (instructionText.text == message)
+        return;
+
+    instructionText.text = message;
+}
 
         // Iniciar animacao da esfera
         private void AnimateSphere(
