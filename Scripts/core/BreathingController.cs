@@ -242,6 +242,8 @@ private void UnsubscribeFromEvents()
         return;
      exerciseManager.OnInhaleStarted -= HandleInhale;
      exerciseManager.OnExhaleStarted -= HandleExhale;
+    exerciseManager.OnExerciseFinished -= HandleFinished;
+    exerciseManager.OnExerciseStopped -= HandleStopped;
     }
 
 
