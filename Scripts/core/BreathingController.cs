@@ -236,5 +236,10 @@ public class BreathingController : MonoBehaviour
     );
 }
 
+private void UnsubscribeFromEvents()
+{
+    if (exerciseManager == null)
+        return;
+
     }
 
