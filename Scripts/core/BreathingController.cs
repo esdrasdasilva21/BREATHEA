@@ -17,6 +17,7 @@ public class BreathingController : MonoBehaviour
     [SerializeField] private float maxScale = 2f;
 
     private Coroutine animationCoroutine;
+    private bool referencesAreValid;
 public class BreathingController : MonoBehaviour
 {
     [Header("References")]
